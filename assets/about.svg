@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340">
+  <defs>
+    <!-- Background clipping mask -->
+    <clipPath id="about-clip">
+      <rect width="760" height="340" rx="20" />
+    </clipPath>
+
+    <!-- Mesh Aura Blur Filter -->
+    <filter id="mesh-blur-about" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="65" />
+    </filter>
+
+    <filter id="glow-text" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Subtle Dot Grid Pattern -->
+    <pattern id="about-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.75" fill="rgba(255, 255, 255, 0.07)" />
+    </pattern>
+
+    <!-- Border Gradient -->
+    <linearGradient id="about-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.2)" />
+      <stop offset="40%" stop-color="rgba(129, 140, 248, 0.3)" />
+      <stop offset="80%" stop-color="rgba(56, 189, 248, 0.15)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.05)" />
+    </linearGradient>
+
+    <!-- Accent Gradient -->
+    <linearGradient id="heading-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#F1F5F9" />
+      <stop offset="100%" stop-color="#CBD5E1" />
+    </linearGradient>
+
+    <linearGradient id="pill-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(99, 102, 241, 0.18)" />
+      <stop offset="100%" stop-color="rgba(56, 189, 248, 0.08)" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .font-mono {
+      font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+
+    @keyframes mesh-drift-1 {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(50px, -30px) scale(1.15);
+      }
+    }
+
+    @keyframes mesh-drift-2 {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(-40px, 35px) scale(1.2);
+      }
+    }
+
+    @keyframes cursor-blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    .about-mesh-1 {
+      animation: mesh-drift-1 12s ease-in-out infinite alternate;
+      transform-origin: 180px 140px;
+    }
+    .about-mesh-2 {
+      animation: mesh-drift-2 15s ease-in-out infinite alternate;
+      transform-origin: 580px 220px;
+    }
+    .cursor {
+      animation: cursor-blink 1s step-end infinite;
+    }
+  </style>
+
+  <!-- Content Group -->
+  <g clip-path="url(#about-clip)">
+    <!-- Base Background -->
+    <rect width="760" height="340" fill="#07080d" />
+
+    <!-- Animated Mesh Glow -->
+    <g filter="url(#mesh-blur-about)">
+      <circle class="about-mesh-1" cx="200" cy="120" r="170" fill="#4f46e5" opacity="0.45" />
+      <circle class="about-mesh-2" cx="600" cy="240" r="190" fill="#0ea5e9" opacity="0.38" />
+      <ellipse cx="380" cy="280" rx="200" ry="90" fill="#9333ea" opacity="0.25" />
+    </g>
+
+    <!-- Dot Pattern -->
+    <rect width="760" height="340" fill="url(#about-grid)" />
+
+    <!-- Glass Frost Overlay -->
+    <rect width="760" height="340" fill="rgba(8, 10, 18, 0.65)" />
+
+    <!-- Card Content -->
+    <!-- Top Row: ABOUT Pill + Corner Accent -->
+    <g transform="translate(48, 44)">
+      <!-- Pill Badge: ABOUT -->
+      <rect x="0" y="0" width="84" height="26" rx="13" fill="url(#pill-bg)" stroke="rgba(129, 140, 248, 0.3)" stroke-width="1" />
+      <circle cx="14" cy="13" r="3" fill="#818cf8" />
+      <text class="font-mono" x="25" y="17" fill="#c7d2fe" font-size="11" font-weight="700" letter-spacing="1.5">ABOUT</text>
+    </g>
+
+    <!-- Corner Decorative Icon / Minimalist Crosshair -->
+    <g transform="translate(700, 48)" opacity="0.35">
+      <line x1="-10" y1="0" x2="10" y2="0" stroke="#94a3b8" stroke-width="1" />
+      <line x1="0" y1="-10" x2="0" y2="10" stroke="#94a3b8" stroke-width="1" />
+      <circle cx="0" cy="0" r="4" fill="none" stroke="#94a3b8" stroke-width="1" />
+    </g>
+
+    <!-- Heading: "Building things that matter." -->
+    <g transform="translate(48, 118)">
+      <text class="font-sans" x="0" y="0" fill="url(#heading-grad)" font-size="34" font-weight="800" letter-spacing="-0.8">
+        Building things that matter.
+      </text>
+    </g>
+
+    <!-- Body Description -->
+    <g transform="translate(48, 160)">
+      <text class="font-sans" x="0" y="0" fill="#94a3b8" font-size="15" font-weight="400" line-height="1.6">
+        <tspan x="0" dy="0">A passionate web developer and interface craftsman specializing in</tspan>
+        <tspan x="0" dy="24">modern full-stack systems, clean code architectures, and high-fidelity</tspan>
+        <tspan x="0" dy="24">user experiences built for performance and simplicity.</tspan>
+      </text>
+    </g>
+
+    <!-- Accent Terminal Bar: "> open to collaborations" -->
+    <g transform="translate(48, 260)">
+      <!-- Terminal Pill Container -->
+      <rect x="0" y="0" width="320" height="40" rx="10" fill="rgba(15, 23, 42, 0.6)" stroke="rgba(56, 189, 248, 0.25)" stroke-width="1" />
+      
+      <!-- Pulse prompt indicator -->
+      <text class="font-mono" x="18" y="25" fill="#38bdf8" font-size="13" font-weight="600">&gt;</text>
+      <text class="font-mono" x="34" y="25" fill="#f8fafc" font-size="13" font-weight="500" letter-spacing="0.5">open to collaborations</text>
+      <!-- Blinking cursor -->
+      <rect class="cursor" x="228" y="13" width="7" height="15" fill="#38bdf8" rx="1.5" />
+    </g>
+
+    <!-- Secondary Micro Pill: Status / Timezone or Tech -->
+    <g transform="translate(605, 268)">
+      <text class="font-mono" x="100" y="16" text-anchor="end" fill="#64748b" font-size="12" font-weight="500">
+        LAT 6.2° S · UTC+7
+      </text>
+    </g>
+  </g>
+
+  <!-- Border Highlight -->
+  <rect x="0.5" y="0.5" width="759" height="339" rx="19.5" fill="none" stroke="url(#about-border)" stroke-width="1" />
+</svg>

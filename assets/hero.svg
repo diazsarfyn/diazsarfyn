@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360">
+  <defs>
+    <!-- Background clipping mask -->
+    <clipPath id="hero-clip">
+      <rect width="1200" height="360" rx="24" />
+    </clipPath>
+
+    <!-- Mesh Aura Blur Filter -->
+    <filter id="mesh-blur" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="75" />
+    </filter>
+
+    <filter id="glow-light" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="12" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+
+    <!-- Background Grid Pattern -->
+    <pattern id="hero-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="0.8" fill="rgba(255, 255, 255, 0.08)" />
+    </pattern>
+
+    <!-- Linear & Radial Gradients -->
+    <linearGradient id="text-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="45%" stop-color="#E2E8F0" />
+      <stop offset="100%" stop-color="#93C5FD" />
+    </linearGradient>
+
+    <linearGradient id="border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.22)" />
+      <stop offset="35%" stop-color="rgba(99, 102, 241, 0.35)" />
+      <stop offset="70%" stop-color="rgba(14, 165, 233, 0.2)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.06)" />
+    </linearGradient>
+
+    <linearGradient id="pill-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.18)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.05)" />
+    </linearGradient>
+
+    <linearGradient id="status-border" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="rgba(16, 185, 129, 0.4)" />
+      <stop offset="100%" stop-color="rgba(59, 130, 246, 0.3)" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .font-mono {
+      font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+
+    /* Aura mesh animations */
+    @keyframes pulse-mesh-1 {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      33% {
+        transform: translate(80px, -30px) scale(1.15);
+      }
+      66% {
+        transform: translate(-50px, 40px) scale(0.92);
+      }
+    }
+
+    @keyframes pulse-mesh-2 {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1.05);
+      }
+      33% {
+        transform: translate(-90px, 40px) scale(0.9);
+      }
+      66% {
+        transform: translate(60px, -20px) scale(1.18);
+      }
+    }
+
+    @keyframes pulse-mesh-3 {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate(40px, 50px) scale(1.25);
+        opacity: 0.75;
+      }
+    }
+
+    @keyframes status-blink {
+      0%, 100% {
+        opacity: 1;
+        r: 3.5;
+      }
+      50% {
+        opacity: 0.35;
+        r: 4.5;
+      }
+    }
+
+    .mesh-blob-1 {
+      animation: pulse-mesh-1 14s ease-in-out infinite alternate;
+      transform-origin: 250px 140px;
+    }
+    .mesh-blob-2 {
+      animation: pulse-mesh-2 18s ease-in-out infinite alternate;
+      transform-origin: 950px 190px;
+    }
+    .mesh-blob-3 {
+      animation: pulse-mesh-3 12s ease-in-out infinite alternate;
+      transform-origin: 600px 180px;
+    }
+    .status-dot {
+      animation: status-blink 2.2s ease-in-out infinite;
+    }
+  </style>
+
+  <!-- Container with Card Boundary -->
+  <g clip-path="url(#hero-clip)">
+    <!-- Base Dark Layer -->
+    <rect width="1200" height="360" fill="#07080d" />
+
+    <!-- Mesh Gradient Aura Blobs -->
+    <g filter="url(#mesh-blur)">
+      <!-- Left/Top Indigo Blob -->
+      <circle class="mesh-blob-1" cx="260" cy="120" r="190" fill="#6366f1" opacity="0.55" />
+      <!-- Right/Bottom Cyan Blob -->
+      <circle class="mesh-blob-2" cx="940" cy="220" r="210" fill="#06b6d4" opacity="0.45" />
+      <!-- Center Fuchsia/Violet Blob -->
+      <ellipse class="mesh-blob-3" cx="600" cy="180" rx="240" ry="140" fill="#a855f7" opacity="0.4" />
+      <!-- Deep Blue Foundation -->
+      <circle cx="600" cy="60" r="160" fill="#2563eb" opacity="0.3" />
+    </g>
+
+    <!-- Grid Overlay -->
+    <rect width="1200" height="360" fill="url(#hero-grid)" />
+
+    <!-- Glass Frost Overlay -->
+    <rect width="1200" height="360" fill="rgba(8, 10, 18, 0.62)" />
+    
+    <!-- Top subtle horizon ambient light -->
+    <line x1="300" y1="0" x2="900" y2="0" stroke="rgba(147, 197, 253, 0.35)" stroke-width="2" filter="url(#glow-light)" />
+
+    <!-- Inner Content -->
+
+    <!-- Top Badge / Indicator -->
+    <g transform="translate(600, 52)">
+      <rect x="-120" y="-14" width="240" height="28" rx="14" fill="rgba(255, 255, 255, 0.04)" stroke="url(#status-border)" stroke-width="1" />
+      <!-- Pulse dot -->
+      <circle class="status-dot" cx="-88" cy="0" r="3.5" fill="#10b981" />
+      <circle cx="-88" cy="0" r="7" fill="rgba(16, 185, 129, 0.2)" />
+      <text class="font-mono" x="-72" y="4" fill="#a7f3d0" font-size="11" font-weight="600" letter-spacing="1.5">OPEN FOR PROJECTS</text>
+    </g>
+
+    <!-- Main Title: diazsarfyn -->
+    <g transform="translate(600, 162)">
+      <!-- Soft ambient text glow behind -->
+      <text class="font-sans" x="0" y="0" text-anchor="middle" fill="#38bdf8" font-size="78" font-weight="900" letter-spacing="-1.5" opacity="0.25" filter="url(#glow-light)">diazsarfyn</text>
+      <!-- Crisp Foreground text -->
+      <text class="font-sans" x="0" y="0" text-anchor="middle" fill="url(#text-grad)" font-size="78" font-weight="900" letter-spacing="-1.5">diazsarfyn</text>
+    </g>
+
+    <!-- Subtitle: WEB DEVELOPER · UI/UX · OPEN SOURCE -->
+    <g transform="translate(600, 214)">
+      <text class="font-sans" x="0" y="0" text-anchor="middle" fill="#94a3b8" font-size="15" font-weight="600" letter-spacing="5.5">
+        WEB DEVELOPER <tspan fill="#6366f1">·</tspan> UI/UX <tspan fill="#38bdf8">·</tspan> OPEN SOURCE
+      </text>
+    </g>
+
+    <!-- Pill Badges ("full-stack", "minimalism", "web") -->
+    <g transform="translate(600, 276)">
+      <!-- Pill 1: full-stack -->
+      <g transform="translate(-165, 0)">
+        <rect x="-65" y="-16" width="130" height="32" rx="16" fill="rgba(255, 255, 255, 0.045)" stroke="url(#pill-border)" stroke-width="1" />
+        <circle cx="-42" cy="0" r="3" fill="#6366f1" />
+        <text class="font-mono" x="-26" y="4.5" fill="#e2e8f0" font-size="12" font-weight="500" letter-spacing="0.5">full-stack</text>
+      </g>
+
+      <!-- Pill 2: minimalism -->
+      <g transform="translate(0, 0)">
+        <rect x="-68" y="-16" width="136" height="32" rx="16" fill="rgba(255, 255, 255, 0.045)" stroke="url(#pill-border)" stroke-width="1" />
+        <circle cx="-44" cy="0" r="3" fill="#38bdf8" />
+        <text class="font-mono" x="-28" y="4.5" fill="#e2e8f0" font-size="12" font-weight="500" letter-spacing="0.5">minimalism</text>
+      </g>
+
+      <!-- Pill 3: web -->
+      <g transform="translate(150, 0)">
+        <rect x="-50" y="-16" width="100" height="32" rx="16" fill="rgba(255, 255, 255, 0.045)" stroke="url(#pill-border)" stroke-width="1" />
+        <circle cx="-28" cy="0" r="3" fill="#ec4899" />
+        <text class="font-mono" x="-14" y="4.5" fill="#e2e8f0" font-size="12" font-weight="500" letter-spacing="0.5">web</text>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- Glass Border Overlay with Gradient Stroke -->
+  <rect x="0.5" y="0.5" width="1199" height="359" rx="23.5" fill="none" stroke="url(#border-grad)" stroke-width="1" />
+</svg>

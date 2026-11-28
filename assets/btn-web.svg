@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56">
+  <defs>
+    <clipPath id="btn-web-clip">
+      <rect width="220" height="56" rx="14" />
+    </clipPath>
+
+    <linearGradient id="btn-web-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.28)" />
+      <stop offset="50%" stop-color="rgba(56, 189, 248, 0.4)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.08)" />
+    </linearGradient>
+
+    <linearGradient id="btn-web-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(20, 32, 48, 0.85)" />
+      <stop offset="100%" stop-color="rgba(10, 15, 26, 0.95)" />
+    </linearGradient>
+
+    <filter id="btn-web-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <style>
+    .btn-font {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+    }
+    @keyframes web-glow-pulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.08); }
+    }
+    .web-glow {
+      animation: web-glow-pulse 6s ease-in-out infinite alternate;
+      transform-origin: 110px 28px;
+    }
+  </style>
+
+  <g clip-path="url(#btn-web-clip)">
+    <!-- Dark Glass Base -->
+    <rect width="220" height="56" fill="url(#btn-web-bg)" />
+
+    <!-- Subtle Aura Glow -->
+    <ellipse class="web-glow" cx="110" cy="28" rx="80" ry="25" fill="#0284c7" filter="url(#btn-web-glow)" />
+
+    <!-- Frosted Overlay -->
+    <rect width="220" height="56" fill="rgba(8, 10, 16, 0.55)" />
+
+    <!-- Centered Content: Icon + Text -->
+    <g transform="translate(36, 17)">
+      <!-- Globe Icon -->
+      <g stroke="#38bdf8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="11" cy="11" r="9.5" />
+        <ellipse cx="11" cy="11" rx="4.2" ry="9.5" />
+        <line x1="1.8" y1="11" x2="20.2" y2="11" />
+      </g>
+      
+      <!-- Label -->
+      <text class="btn-font" x="32" y="16" fill="#ffffff" font-size="14" font-weight="600" letter-spacing="0.3">Website</text>
+
+      <!-- Arrow indicator -->
+      <path d="M102 9 L106 13 L102 17" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- Border Glow -->
+  <rect x="0.5" y="0.5" width="219" height="55" rx="13.5" fill="none" stroke="url(#btn-web-border)" stroke-width="1" />
+</svg>

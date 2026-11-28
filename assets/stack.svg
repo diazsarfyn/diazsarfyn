@@ -1,0 +1,174 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280">
+  <defs>
+    <clipPath id="stack-clip">
+      <rect width="1200" height="280" rx="24" />
+    </clipPath>
+
+    <filter id="mesh-blur-stack" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="70" />
+    </filter>
+
+    <pattern id="stack-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="14" cy="14" r="0.8" fill="rgba(255, 255, 255, 0.07)" />
+    </pattern>
+
+    <linearGradient id="stack-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.22)" />
+      <stop offset="30%" stop-color="rgba(56, 189, 248, 0.3)" />
+      <stop offset="70%" stop-color="rgba(168, 85, 247, 0.25)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.05)" />
+    </linearGradient>
+
+    <linearGradient id="pill-glass-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.065)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.025)" />
+    </linearGradient>
+
+    <linearGradient id="pill-border-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.18)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.05)" />
+    </linearGradient>
+  </defs>
+
+  <style>
+    .font-sans {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', 'Helvetica Neue', Arial, sans-serif;
+    }
+    .font-mono {
+      font-family: 'SF Mono', 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+    }
+
+    @keyframes stack-mesh-1 {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(80px, -20px) scale(1.15);
+      }
+    }
+
+    @keyframes stack-mesh-2 {
+      0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+      }
+      50% {
+        transform: translate(-70px, 20px) scale(1.12);
+      }
+    }
+
+    .stack-blob-1 {
+      animation: stack-mesh-1 16s ease-in-out infinite alternate;
+      transform-origin: 300px 140px;
+    }
+    .stack-blob-2 {
+      animation: stack-mesh-2 14s ease-in-out infinite alternate;
+      transform-origin: 900px 140px;
+    }
+  </style>
+
+  <g clip-path="url(#stack-clip)">
+    <!-- Base Background -->
+    <rect width="1200" height="280" fill="#07080d" />
+
+    <!-- Animated Mesh Glow -->
+    <g filter="url(#mesh-blur-stack)">
+      <circle class="stack-blob-1" cx="350" cy="150" r="170" fill="#0284c7" opacity="0.4" />
+      <circle class="stack-blob-2" cx="850" cy="130" r="180" fill="#7c3aed" opacity="0.38" />
+      <ellipse cx="600" cy="220" rx="260" ry="100" fill="#0d9488" opacity="0.25" />
+    </g>
+
+    <!-- Dot Pattern -->
+    <rect width="1200" height="280" fill="url(#stack-grid)" />
+
+    <!-- Glass Frost Overlay -->
+    <rect width="1200" height="280" fill="rgba(8, 10, 18, 0.65)" />
+
+    <!-- Header Section (Centered) -->
+    <g transform="translate(600, 48)">
+      <!-- Label "STACK" Pill -->
+      <rect x="-48" y="-14" width="96" height="28" rx="14" fill="rgba(56, 189, 248, 0.12)" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1" />
+      <circle cx="-28" cy="0" r="3" fill="#38bdf8" />
+      <text class="font-mono" x="-14" y="4" fill="#bae6fd" font-size="11" font-weight="700" letter-spacing="2">STACK</text>
+      <!-- Subtitle -->
+      <text class="font-sans" x="0" y="32" text-anchor="middle" fill="#94a3b8" font-size="14" font-weight="500" letter-spacing="0.3">
+        Technologies, frameworks &amp; developer tools in active rotation
+      </text>
+    </g>
+
+    <!-- Pill Badges Layout -->
+    <!-- Row 1: HTML, CSS, JavaScript, Tailwind CSS, PHP (Center: 600, Y: 138) -->
+    <!-- Widths: 104, 100, 142, 156, 100 | Gaps: 16 | Total width: 666 | Start X: 600 - 333 = 267 -->
+    <g transform="translate(267, 122)">
+      <!-- 1. HTML -->
+      <g transform="translate(0, 0)">
+        <rect width="104" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#f97316" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">HTML</text>
+      </g>
+
+      <!-- 2. CSS -->
+      <g transform="translate(120, 0)">
+        <rect width="100" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#38bdf8" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">CSS</text>
+      </g>
+
+      <!-- 3. JavaScript -->
+      <g transform="translate(236, 0)">
+        <rect width="142" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#facc15" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">JavaScript</text>
+      </g>
+
+      <!-- 4. Tailwind CSS -->
+      <g transform="translate(394, 0)">
+        <rect width="156" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#06b6d4" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">Tailwind CSS</text>
+      </g>
+
+      <!-- 5. PHP -->
+      <g transform="translate(566, 0)">
+        <rect width="100" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#a855f7" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">PHP</text>
+      </g>
+    </g>
+
+    <!-- Row 2: MySQL, C++, Python, Git (Center: 600, Y: 194) -->
+    <!-- Widths: 114, 100, 120, 100 | Gaps: 16 | Total width: 482 | Start X: 600 - 241 = 359 -->
+    <g transform="translate(359, 184)">
+      <!-- 6. MySQL -->
+      <g transform="translate(0, 0)">
+        <rect width="114" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#0284c7" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">MySQL</text>
+      </g>
+
+      <!-- 7. C++ -->
+      <g transform="translate(130, 0)">
+        <rect width="100" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#60a5fa" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">C++</text>
+      </g>
+
+      <!-- 8. Python -->
+      <g transform="translate(246, 0)">
+        <rect width="120" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#34d399" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">Python</text>
+      </g>
+
+      <!-- 9. Git -->
+      <g transform="translate(382, 0)">
+        <rect width="100" height="42" rx="21" fill="url(#pill-glass-grad)" stroke="url(#pill-border-grad)" stroke-width="1" />
+        <circle cx="24" cy="21" r="5" fill="#f43f5e" />
+        <text class="font-sans" x="40" y="26" fill="#f1f5f9" font-size="14" font-weight="600">Git</text>
+      </g>
+    </g>
+
+  </g>
+
+  <!-- Border Highlight -->
+  <rect x="0.5" y="0.5" width="1199" height="279" rx="23.5" fill="none" stroke="url(#stack-border)" stroke-width="1" />
+</svg>

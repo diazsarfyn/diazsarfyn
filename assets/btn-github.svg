@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56">
+  <defs>
+    <clipPath id="btn-github-clip">
+      <rect width="220" height="56" rx="14" />
+    </clipPath>
+
+    <linearGradient id="btn-gh-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255, 255, 255, 0.28)" />
+      <stop offset="50%" stop-color="rgba(168, 85, 247, 0.35)" />
+      <stop offset="100%" stop-color="rgba(255, 255, 255, 0.08)" />
+    </linearGradient>
+
+    <linearGradient id="btn-gh-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(25, 28, 42, 0.85)" />
+      <stop offset="100%" stop-color="rgba(12, 14, 22, 0.95)" />
+    </linearGradient>
+
+    <filter id="btn-gh-glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" />
+    </filter>
+  </defs>
+
+  <style>
+    .btn-font {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Inter', sans-serif;
+    }
+    @keyframes gh-glow-pulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(1.08); }
+    }
+    .gh-glow {
+      animation: gh-glow-pulse 6s ease-in-out infinite alternate;
+      transform-origin: 110px 28px;
+    }
+  </style>
+
+  <g clip-path="url(#btn-github-clip)">
+    <!-- Dark Glass Base -->
+    <rect width="220" height="56" fill="url(#btn-gh-bg)" />
+
+    <!-- Subtle Aura Glow -->
+    <ellipse class="gh-glow" cx="110" cy="28" rx="80" ry="25" fill="#a855f7" filter="url(#btn-gh-glow)" />
+
+    <!-- Frosted Overlay -->
+    <rect width="220" height="56" fill="rgba(8, 10, 16, 0.55)" />
+
+    <!-- Centered Content: Icon + Text -->
+    <g transform="translate(42, 17)">
+      <!-- GitHub Icon -->
+      <path d="M11 0C4.92 0 0 4.92 0 11c0 4.86 3.15 8.98 7.52 10.44.55.1.75-.24.75-.53 0-.26-.01-1.13-.01-2.05-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.69 1.14 1.69 1.14.98 1.68 2.58 1.2 3.21.91.1-.71.38-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.43 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.91 0 0 .92-.3 3.02 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.02-1.13 3.02-1.13.6 1.51.22 2.63.11 2.91.71.77 1.13 1.75 1.13 2.95 0 4.23-2.58 5.15-5.03 5.42.39.34.74 1.01.74 2.04 0 1.48-.01 2.66-.01 3.03 0 .3.2.64.76.53C18.85 19.97 22 15.86 22 11c0-6.08-4.92-11-11-11z" fill="#f8fafc" />
+      
+      <!-- Label -->
+      <text class="btn-font" x="32" y="16" fill="#ffffff" font-size="14" font-weight="600" letter-spacing="0.3">GitHub</text>
+
+      <!-- Arrow indicator -->
+      <path d="M96 9 L100 13 L96 17" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+  </g>
+
+  <!-- Border Glow -->
+  <rect x="0.5" y="0.5" width="219" height="55" rx="13.5" fill="none" stroke="url(#btn-gh-border)" stroke-width="1" />
+</svg>
